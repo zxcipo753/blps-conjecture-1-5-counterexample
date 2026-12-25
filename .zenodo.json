@@ -1,0 +1,30 @@
+{
+  "title": "The product of membrane and buckling eigenvalues at the same index",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>Let &lambda;<sub>j</sub>, &sigma;<sub>j</sub>, and &Lambda;<sub>j</sub> denote the Dirichlet membrane, clamped buckling, and vibrating clamped plate eigenvalues of a bounded domain in R<sup>d</sup> (d &ge; 2). We disprove Conjecture 1.5 of Buoso, Luzzini, Provenzano, and Stubbe (J. Math. Phys. 62, 2021): in every dimension d &ge; 2 and for every p &ge; 1, there exists a smooth bounded domain diffeomorphic to a ball on which &Lambda;<sub>j</sub> &lt; &lambda;<sub>j</sub>&sigma;<sub>j</sub> for all p &lt; j &le; 2p. In particular, j = 1 is the unique index at which the inequality holds on all smooth bounded domains.</p><p>For every pair of positive indices i, k and every dimension d &ge; 2, we determine the exact sharp shifted index dominating &lambda;<sub>i</sub>&sigma;<sub>k</sub> on all domains to be i + k &minus; 1. Even within the class of smooth strictly convex planar domains, reversals of the same-index inequality occur at every prescribed index j &ge; 5. Conversely, on any fixed smooth domain, &Lambda;<sub>j</sub> &minus; &lambda;<sub>j</sub>&sigma;<sub>j</sub> recovers a strictly positive leading term of order j<sup>3/d</sup> via three two-term Weyl laws.</p><p>All finite matrix and rational minor verifications are reproduced by the accompanying standard-library Python script verify.py.</p>",
+  "keywords": [
+    "clamped plate eigenvalues",
+    "buckling eigenvalues",
+    "Dirichlet Laplacian",
+    "spectral inequalities",
+    "convex domains",
+    "two-term Weyl asymptotics"
+  ]
+}

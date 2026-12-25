@@ -1,0 +1,1680 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.32in,textheight=9.30in,centering,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,66,93}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={The product of membrane and buckling eigenvalues at the same index},
+ pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\Omega}
+\newcommand{\la}{\lambda}
+\newcommand{\La}{\Lambda}
+\newcommand{\sg}{\sigma}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\bfseries\LARGE The product of membrane and buckling\\ eigenvalues at the same index}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\lambda_j$, $\sigma_j$ and $\Lambda_j$ be the Dirichlet membrane,
+clamped buckling and vibrating clamped plate eigenvalues, respectively.
+We disprove Conjecture~1.5 of Buoso, Luzzini, Provenzano and Stubbe.
+In every dimension $d\ge2$ and for every $p\ge1$ there is a smooth
+bounded domain diffeomorphic to a ball on which
+$\Lambda_j<\lambda_j\sigma_j$ for all $p<j\le2p$.
+In particular, the first index is the only one at which the proposed
+inequality holds on all such domains. For every pair of positive
+indices $i,k$ we determine the least plate index dominating
+$\lambda_i\sigma_k$ on all domains in each dimension $d\ge2$.
+It is $i+k-1$. Two different arrangements of cuts in a rectangle
+resolve the two orders of the planar indices. Even among smooth
+strictly convex planar domains, reversals of the same-index
+inequality occur at every prescribed $j\ge5$. On a fixed smooth domain the difference
+$\Lambda_j-\lambda_j\sigma_j$ has a positive leading term of order
+$j^{3/d}$, using three two-term Weyl laws.
+The general smooth-domain conclusion uses preprints on buckling
+asymptotics and periodic billiard trajectories.
+\end{abstract}
+
+\section{The order of the three spectra}
+Let $\om$ be a bounded domain in $\R^d$, $d\ge2$. We use real functions
+and write
+\[
+ M[u]=\norm{u}_2^2,\qquad G[u]=\norm{\nabla u}_2^2,\qquad
+ E[u]=\norm{\Delta u}_2^2 .
+\]
+The min--max values of $G/M$ on $H^1_0(\om)$, and of $E/G$ and
+$E/M$ on $H^2_0(\om)$, are denoted by $\la_j,\sg_j,\La_j$ in that
+order. All three sequences start at $1$ and include multiplicities.
+We use the closure of $C^\infty_c$ for the subscript zero, including
+on the auxiliary open sets with cuts or corners.
+
+For a single nonzero clamped displacement the identity
+\begin{equation}\label{prod}
+ \frac{E[u]}{M[u]}=\frac{G[u]}{M[u]}\frac{E[u]}{G[u]}
+\end{equation}
+gives Payne's first-eigenvalue comparison \cite{Payne}.
+Buoso, Luzzini, Provenzano and Stubbe \cite[Conjecture 1.5]{BLPS}
+asked whether on every smooth bounded domain
+\begin{equation}\label{question}
+                   \La_j>\la_j\sg_j\qquad(j\ge1).
+\end{equation}
+They proved this for intervals \cite[Proposition 4.1]{BLPS}.
+In higher dimensions their Remark~2.13 gives the two products
+$\la_1\sg_j$ and $\la_j\sg_1$ as lower bounds. The former also
+follows from Buoso and Freitas \cite[Theorem 2.3]{BF} with $m=t=2$.
+To recover
+\eqref{question} from \eqref{prod} one would need to control the
+order of the modes for both factors at once.
+
+\begin{theorem}\label{main}
+For each $d\ge2$ and positive integer $p$ there is a bounded $C^\infty$ domain
+in $\R^d$, with closure diffeomorphic to the closed ball, on which
+\begin{equation}\label{block}
+    \La_{2p}<\la_{p+1}\sg_{p+1},\qquad
+    \text{hence}\quad \La_j<\la_j\sg_j\quad(p<j\le2p).
+\end{equation}
+In the plane the ratio $\la_j\sg_j/\La_j$ can be made greater than
+$1.01$ throughout this range. For each fixed $j\ge2$ all three
+signs of $\La_j-\la_j\sg_j$ occur in this class.
+\end{theorem}
+
+There is a useful way to quantify the cost of the two separate
+orderings. On the span of the first $i+k-1$ plate modes, impose
+$M$-orthogonality to the first $i-1$ membrane modes and
+$G$-orthogonality to the first $k-1$ buckling modes. A nonzero
+displacement remains. Its membrane quotient is strictly greater
+than $\la_i$. Indeed equality would give a Dirichlet eigenfunction
+in $H^2_0$, whose zero extension solves the same Helmholtz equation
+on $\R^d$, an impossibility by Fourier transformation. Thus
+\begin{equation}\label{mixed}
+                     \La_{i+k-1}>\la_i\sg_k .
+\end{equation}
+The non-strict inequality is also the usual singular-value product
+bound applied to the embeddings from $H^2_0$ to $H^1_0$ and from
+$H^1_0$ to $L^2$, with norms given by $E,G,M$ after taking square
+roots. In particular $2p$ is the last index that can lie strictly below
+$\la_{p+1}\sg_{p+1}$. Our examples reach this last index, with
+a single pair of thresholds for the entire block.
+
+\begin{theorem}\label{sharp}
+For every $d\ge2$ and $i,k\ge1$ with $i+k\ge3$, a smooth bounded
+domain with closure diffeomorphic to the closed ball can be chosen
+so that $\La_{i+k-2}<\la_i\sg_k$. Thus $i+k-1$ is the least
+universal plate index in \eqref{mixed}.
+\end{theorem}
+
+Joining components by thin tubes destroys convexity. We next
+ask which reversals can already be seen on a single convex body.
+
+\begin{theorem}\label{cvx}
+For every integer $j\ge5$ there is a bounded smooth strictly
+convex planar domain on which $\La_j<\la_j\sg_j$. Equality and
+the opposite strict inequality also occur in this class at each
+such index. For each $l\ge57$ a single domain gives the reversal
+at all integers $6.94l\le j\le7.02l-3.53$. This interval contains
+at least one integer and its length tends to infinity.
+\end{theorem}
+
+For a fixed domain the behavior changes at high frequency. Write
+$a_n=\omega_n/(2\pi)^n$, where $\omega_n$ is the volume of the unit
+$n$-ball, and put $m=d-1$. For $V=|\om|$ and $S=|\partial\om|$ set
+\[
+ x_j=\left(\frac{j}{a_d V}\right)^{1/d},\quad
+ C=\frac{a_m S}{d a_d V},\quad
+ b_d=\frac{\omega_{d-1}}{d\omega_d},\quad
+ e_d=\frac{\Gamma((d+1)/4)}{4\sqrt\pi\,\Gamma((d+3)/4)} .
+\]
+\begin{theorem}\label{eventual}
+On each fixed smooth bounded domain in $\R^d$, $d\ge2$,
+\begin{equation}\label{asym}
+       \La_j-\la_j\sg_j=2C(2e_d-b_d)x_j^3+o(x_j^3),
+       \qquad 2e_d-b_d>0 .
+\end{equation}
+\end{theorem}
+
+The threshold in Theorem~\ref{eventual} depends on the domain
+even among smooth strictly convex planar domains.
+Section~\ref{weyl} separates the use of the buckling preprint
+\cite{WP} from that of the periodic-set theorem in \cite{PW}.
+Theorems~\ref{main}--\ref{cvx} are independent of both inputs.
+
+\subsection*{Related comparisons and outline}
+The relation between the fundamental tones and the first buckling load
+has a long history. See, for example, Ashbaugh and Laugesen \cite{AL}.
+The shifted comparison $\la_{k+1}\le\sg_k$ involves two spectra.
+For recent results and discussion see Buoso and Freitas \cite[\S4]{BF}
+and Levitin and Polterovich \cite[Theorem 1]{LP}, who prove the
+planar comparison for odd $k$. The counterexamples of Dai, Sun and
+Zhang \cite{DSZb,DSZp} concern maximization of $\sg_2/\sg_1$ or
+$\La_2/\La_1$ by a ball. Their use of internal supports is relevant
+here, although the inequalities require different spectral data.
+For a reversal at $j=2$ we seek two low plate modes while leaving
+space for only one low mode of each of the other two problems.
+
+In the plane two cuts along a symmetry line produce this effect.
+The odd and even displacements satisfy different conditions along
+the uncut part of the line. For unequal indices, the excess modes
+can be supplied by thin rectangles in one direction. In the other
+direction we need a larger second buckling load relative to the
+plate frequency. Two additional short cuts allow us to use disks
+for the excess modes. For convex domains we count modes in uncut
+rectangles and bend two sides inward at three small indices. In
+these cases the enclosing rectangle gives a starting count and a
+complementary variational test removes the excess modes. In higher
+dimensions we can assign the low membrane mode and the low buckling mode to
+different components. A thin box and a cylinder work in dimensions
+three and four. In higher dimensions small holes supply a positive
+zeroth-order term in the plate energy. We then open the holes to
+the exterior. All the constructions pass to smooth domains before
+any high-frequency limit is taken.
+
+\section{Counting and joining domains}\label{joining}
+For thresholds $L,T,H$ with $H<LT$, consider the three counts
+\[
+   \#\{\la<L\},\qquad \#\{\sg<T\},\qquad \#\{\La\le H\}.
+\]
+All three counts add on disjoint unions of separated components. We will use the following bounds.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & $\la<L$ & $\sg<T$ & $\La\le H$\\
+\midrule
+Planar domain $D$ or $D_*$ & $\le1$ & $\le1$ & $\ge2$\\
+Component $A$ & $0$ & $\le1$ & $\ge1$\\
+Component $B$ & $\le1$ & $0$ & $\ge1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $p$ copies of $D$, or in higher dimensions $p$ copies of each of $A,B$,
+give $\La_{2p}\le H<LT\le\la_{p+1}\sg_{p+1}$.
+For the mixed indices in $d\ge3$ take $k-1$ copies of $A$ and $i-1$ copies
+of $B$. There are at most $i-1$ low membrane and $k-1$ low buckling
+modes, with at least $i+k-2$ low plate modes. In the plane
+we combine the first row with just one other row, changing the
+thresholds with the order of $i,k$.
+
+\begin{lemma}\label{join}
+Suppose the finitely many separated components are smooth bounded
+domains with closures diffeomorphic to closed balls. Their three
+direct sums are limits, at every fixed index, of the spectra of
+smooth domains of the same topological type as one component.
+\end{lemma}
+\begin{proof}
+Place the components in order in disjoint parallel slabs. Join
+successive exposed points by disjoint arcs transverse at the ends,
+otherwise exterior to all the components. Attach thin tubes along
+the arcs and round the joins in shrinking neighborhoods. This
+attaches each new ball by one collar between boundary disks.
+The result is diffeomorphic to a closed ball after smoothing
+corners. Indeed the feet can be chosen as small coordinate disks
+in fixed ball parametrizations, and two half-balls joined along
+flat disks by a product cylinder give the model for each attachment.
+The domains eventually contain every compact subset of the open
+union. Outside that union the additions lie in shrinking neighborhoods
+of the boundaries and the arcs.
+
+For the upper limit use compactly supported smooth approximations
+to a finite-dimensional trial space. For the lower limit extend
+the first $j$ mass-orthonormal eigenfunctions by zero to a fixed
+box and pass to a common subsequence realizing the lower limit.
+Energy bounds control $H^1$ for the membrane and $H^2$ for both
+fourth-order problems, by Poincar\'e's inequality and
+$\norm{D^2u}_2=\norm{\Delta u}_2$ after zero extension. Compactness
+gives strong convergence in $L^2$ for the membrane and the plate,
+and in $H^1$ for buckling. Thus the full mass Gram matrix is
+preserved. The limits vanish almost everywhere outside the old
+closures since the arcs have zero volume. Splitting by disjoint
+cutoffs and using the zero traces on the smooth boundaries gives
+membership in the respective $H^s_0$ spaces, $s=1,2$.
+Weak lower semicontinuity on each linear combination and min--max
+give the lower bound.
+\end{proof}
+
+We also use inner approximation. For increasing open sets exhausting
+an open set, all three spectra converge at fixed indices by monotonicity
+and compactly supported trials. For a bounded convex open set
+containing the origin one can smooth the convex gauge by convolution,
+add a small positive multiple of $|x|^2$ and take a regular sublevel
+just below $1$. The resulting smooth strictly convex domains exhaust
+from inside in the sense of eventual containment of compact sets.
+Their closures are diffeomorphic to balls by radial parametrization
+with a linear map near the origin.
+
+\section{Planar rectangles with cuts}\label{planar}
+Use coordinates $(x,y)\in(0,1)^2$ for the physical point
+$(x,y/\sqrt t)$ with $t=3/5$. Remove the two segments
+\[
+   y=\tfrac12,\qquad 0<x\le\tfrac14\quad\text{or}\quad
+                         \tfrac34\le x<1 .
+\]
+Call the resulting domain $D$. It is star-shaped about its centre.
+The membrane on the full rectangle has second eigenvalue
+$(1+4t)\pi^2$. We prove
+\begin{equation}\label{plbounds}
+ \la_2(D)\ge\tfrac{17}5\pi^2,\qquad
+ \sg_2(D)\ge\tfrac{441}{50}\pi^2,\qquad
+ \La_2(D)<2891 .
+\end{equation}
+The first bound follows by inclusion. The product of the two lower
+bounds exceeds $1.01\cdot2891$. The shaded quarter $Q$ supports our plate construction. The right panel
+shows the variant $D_*$ used in Section~\ref{pad}.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(433,130)%
+\small%
+\put(22,70){\color{ink!8}\rule{50pt}{50pt}}%
+\put(22,20){\framebox(100,100){}}%
+{\color{black!50}\multiput(72,20)(0,4){25}{\line(0,1){2}}}%
+{\color{black!50}\multiput(47,70)(4,0){13}{\line(1,0){2}}}%
+\put(22,69){\color{ink}\rule{25pt}{2pt}}%
+\put(97,69){\color{ink}\rule{25pt}{2pt}}%
+\put(47,70){\color{ink}\circle*{4}}%
+\put(97,70){\color{ink}\circle*{4}}%
+\put(47,55){\makebox(0,0){$1/4$}}%
+\put(97,55){\makebox(0,0){$3/4$}}%
+\put(47,96){\makebox(0,0){$Q$}}%
+\put(10,70){\makebox(0,0){$\frac12$}}%
+\put(72,6){\makebox(0,0){Slits in $(x,y)$ coordinates}}%
+\put(150,70){\makebox(0,0){$\longrightarrow$}}%
+\put(176,20){\color{ink!8}\rule{100pt}{100pt}}%
+\put(176,20){\framebox(100,100){}}%
+{\color{black!68}%
+\linethickness{0.35pt}%
+\put(201,20){\line(0,1){100}}%
+\put(219.75,20){\line(0,1){100}}%
+\put(224.4375,20){\line(0,1){100}}%
+\put(226,20){\line(0,1){100}}%
+\put(227.5625,20){\line(0,1){100}}%
+\put(232.25,20){\line(0,1){100}}%
+\put(251,20){\line(0,1){100}}%
+\put(176,21.5625){\line(1,0){100}}%
+\put(176,26.25){\line(1,0){100}}%
+\put(176,45){\line(1,0){100}}%
+\put(176,70){\line(1,0){100}}%
+\put(176,95){\line(1,0){100}}}%
+\put(176,19){\color{ink}\rule{50pt}{2pt}}%
+\put(226,20){\color{ink}\circle*{4}}%
+\put(226,6){\makebox(0,0){Hermite mesh on $Q$}}%
+\put(324,20){\framebox(100,100){}}%
+{\color{ink}\linethickness{1.7pt}%
+\put(324,70){\line(1,0){31}}%
+\put(393,70){\line(1,0){31}}%
+\put(374,20){\line(0,1){4}}%
+\put(374,116){\line(0,1){4}}%
+\put(355,70){\circle*{3.5}}%
+\put(393,70){\circle*{3.5}}%
+\put(374,24){\circle*{3.5}}%
+\put(374,116){\circle*{3.5}}}%
+\put(374,6){\makebox(0,0){Four cuts in $D_*$}}%
+\end{picture}
+\end{center}
+
+
+\subsection{How the cuts constrain the buckling modes}
+The second bound uses only point values on the cuts. Extend a
+clamped function to the rectangle by density and take its double sine
+coefficients $u_{mn}$ in an orthonormal basis. Set
+\[
+  \mu=m^2+tn^2,\quad \tau=441/50,\quad w_{mn}=\mu(\mu-\tau).
+\]
+The form $(E-\tau\pi^2G)/\pi^4$ is
+$\sum w_{mn}u_{mn}^2$. The sine functions diagonalize the
+Dirichlet Laplacian. Clamping imposes additional constraints on
+their coefficients. Within each parity class in $m,n$ for each
+fixed $r$ of the relevant parity we have
+\[
+ R_r(u)=\sum_n n u_{rn}=0,\qquad S_r(u)=\sum_m m u_{mr}=0 .
+\]
+Indeed the two opposite normal derivatives separate the even and
+odd indices. First apply this to interior smooth functions and
+then use Cauchy--Schwarz and $\sum\mu^2u_{mn}^2<\infty$.
+Reflections in both midlines preserve $H^2_0(D)$, so each parity
+projection also vanishes on the cuts. When $n$ is odd this gives
+\[
+ P_z(u)=\sum_{m,n}(-1)^{(n-1)/2}
+             \frac{\sin(m\pi z)}{\sin(a\pi z)}\,u_{mn}=0,
+ \qquad 0<z\le1/4 ,
+\]
+where $a=1$ for odd $m$ and $a=2$ for even $m$. The series is
+absolutely convergent since $\sum\mu^{-2}<\infty$.
+
+There are just five negative weights, at
+$(1,1),(1,2),(1,3),(2,1),(2,2)$, and no zero weights.
+Impose the single extra condition $u_{12}=0$.
+To count the remaining negative directions we use the idea of
+intermediate problems for plates and membranes \cite{AW}. We give
+the short index argument since the direction of the bound matters. If $c_{mn}$ is the column of coefficients
+at position $(m,n)$ of a list of vanishing linear functionals,
+form the symmetric matrix
+\begin{equation}\label{gram}
+            K=\sum_{m,n}\frac{c_{mn}c_{mn}^{\,t}}{w_{mn}}
+\end{equation}
+within the parity class. For a symmetric form $Q$ write $n_-(Q)$
+for its negative index. The negative index on the constrained
+space is at most
+\begin{equation}\label{cost}
+        \#\{(m,n):w_{mn}<0\}-n_-(K).
+\end{equation}
+Indeed, for a vector $b$ take the sequence
+$(c_{mn}^{\,t} b/w_{mn})_{mn}$. It has finite weighted energy
+$\sum\mu^2|u_{mn}|^2$ by the same summability estimates as for the
+functionals. The diagonal form on these sequences pulls back to $K$
+and they are form-orthogonal to the constrained space. The negative
+subspaces therefore add. In particular we may replace $K$ in
+\eqref{cost} by any upper bound in the order of quadratic forms.
+
+Let $\zeta=(2\pi)^{-1}\arccos(1/5)$. The table gives the full
+calculation. In each row the constraints are ordered as written.
+The last column lists the positions of the negative pivots of the
+upper bound $K^+$ defined below, counting from one.
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Negative positions & Constraints & Size & Negative pivots\\
+\midrule
+$(1,1),(1,3)$ & $R_1,R_3,S_1,S_3,P_{1/4},P_\zeta$ & 6 & $1,6$\\
+$(2,1)$ & $R_2,S_1,P_{1/4}$ & 3 & $3$\\
+$(2,2)$ & $R_2,S_2$ & 2 & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is a reproducible rule for the entries. Keep $m,n\le N=256$
+in \eqref{gram}. At $1/4$ use the signs of $\sin(m\pi/4)$,
+including zeros. At $\zeta$ the sine ratios for $m=1,3,\ldots$
+start with $1,7/5$ and obey $h_{m+2}=(2/5)h_m-h_{m-2}$.
+Round each entry of each summand down to a multiple of $10^{-10}$.
+For matrix size $r$ add $r\,128^2\,10^{-10}$ to each diagonal
+entry. This bounds the operator norm of the accumulated rounding
+error by the maximum absolute row sum. Finally add $3/(N-1)$
+on each derivative diagonal and $15/N^2$ on each point diagonal
+to obtain $K^+$. The exact pivot signs here can be checked by
+recording sign changes of successive leading principal minors,
+starting with the empty minor $1$. No leading minor vanishes.
+We give the integer recurrence below.
+
+To verify the tail bound, set $l=\max(m,n)>N$. Then
+$w_{mn}\ge l^4/3$. At most one derivative constraint is active
+at a position outside the square. Its squared contribution divided
+by the weight sums to at most $3/(2(N-1))$ for a fixed parity,
+by telescoping $1/(l^2-1)$. There are at most $l$ positions
+with maximum $l$ in the class. Each point coefficient has square
+at most $5/2$. Use $(a+b)^2\le2a^2+2b^2$ first between derivative
+and point terms, then between the two point terms. Since
+$\sum_{l>N}l^{-3}\le1/(2N^2)$ with all integers included,
+the diagonal additions dominate the tail. By \eqref{cost} the
+three rows have no remaining negative directions. The condition
+$u_{12}=0$ cost at most one dimension, proving the middle
+inequality of \eqref{plbounds}.
+
+\subsection{Two low plate modes}
+The estimates just used are lower bounds. For the plate we need
+admissible displacements satisfying both clamped conditions along
+each cut. We give two small determinant tests using bicubic Hermite
+interpolation. Refining the mesh towards a slit tip allows the
+normal derivative to change rapidly on the open part of the midline.
+
+Use the upper left quarter in coordinates $x$ and $s=y-1/2$.
+The coordinate knots are given by
+\begin{align*}
+ 128X&=(0,16,28,31,32,33,36,48,64),\\
+ 128Y&=(0,1,4,16,32,48,64).
+\end{align*}
+Use $C^1$ piecewise cubics on each axis, with nodal value and
+derivative numbered $2r,2r+1$ at knot $r$, starting with knot zero.
+For either knot vector write $M_X,G_X,E_X$ or $M_Y,G_Y,E_Y$
+for the Gram matrices of derivative orders $0,1,2$, respectively.
+On an interval of length $h$, in the unit coordinate $z$, the four
+functions are
+\[
+  1-3z^2+2z^3,\quad h(z-2z^2+z^3),\quad
+  3z^2-2z^3,\quad h(z^3-z^2).
+\]
+For order $a$ integrate the products of their $a$th derivatives
+in $z$ and multiply by $h^{1-2a}$.
+
+Reflect evenly in $x$ and with parity $\delta=0$ (even) or $1$
+(odd) in $s$. Retain just the tensor coordinates
+\begin{equation}\label{coords}
+ 2\le i\le16,\qquad 0\le j\le11,\qquad j\ne1-\delta,\qquad
+                   (j\ge2\ \text{or}\ i\ge10).
+\end{equation}
+The outer edges are clamped and the last condition kills both
+traces along the slit, through the knot $x=1/4$. The reflected
+functions are $C^1$ with bounded piecewise second derivatives.
+Their values and gradients are $O(r^2)$ and $O(r)$ at distance
+$r$ from the boundary, including at the slit tips. Cutting off
+in a boundary layer of width $\eta$ with derivatives of orders
+one and two bounded by $O(\eta^{-1})$ and $O(\eta^{-2})$, then
+mollifying, proves membership in $H^2_0(D)$. Such cutoffs follow
+by mollifying the indicator of the set at distance $>2\eta$
+from the boundary.
+
+In lexicographic order on \eqref{coords} restrict the matrix
+\begin{equation}\label{plateM}
+ E_X\otimes M_Y+2tG_X\otimes G_Y+
+ t^2 M_X\otimes E_Y-2891M_X\otimes M_Y .
+\end{equation}
+This represents $E-2891M$ up to a positive common factor, by
+integration by parts. In each parity the first 156 leading
+principal minors are positive and the last, of order 157, is
+negative. For reproducibility the complete determinant calculation
+is specified by the following recurrence. Clear the denominators
+of \eqref{plateM} after restriction, divide by the positive gcd
+of all entries, and start with $p=1$. At each step record the
+first diagonal entry $q$ of the current matrix $A$ and replace
+\[
+       A\ \longleftarrow\
+       \left((q A_{ij}-A_{i1}A_{1j})/p\right)_{i,j>1},
+       \qquad p\ \longleftarrow\ q .
+\]
+The recorded integers are the successive leading minors by the
+bordered determinant identity. As checks, the final integers
+modulo $1\,000\,000\,007$ are $17\,502\,231$ and $997\,072\,147$
+in even and odd order. The signs use the full integers.
+Each space therefore has a negative direction. The directions are
+orthogonal for both forms by symmetry, proving \eqref{plbounds}.
+
+A Riemann map of the disk onto $D$, restricted to smaller concentric
+disks, gives smooth inner approximations with closures
+diffeomorphic to disks. This gives the first row of the count table for $D$.
+
+\subsection{Unequal indices in the plane}\label{pad}
+Until the end of Section~\ref{convex} we quote triples $(L,T,H)$
+in units of $\pi^2,\pi^2,\pi^4$, respectively. Once $\min(i,k)-1$
+copies of a two-mode domain have been used, only one kind of
+component is missing. The following choices yield at least
+$2(\min(i,k)-1)+|i-k|=i+k-2$ plate modes, while allowing at most
+$i-1$ membrane and $k-1$ buckling modes below their thresholds.
+\[
+\begin{array}{c|cc|ccc}
+ &\min(i,k)-1\text{ copies}&|i-k|\text{ copies}&L&T&H\\\hline
+ i>k&D&\text{rectangle }B&3.4&8.82&2891/\pi^4\\
+ k>i&D_*&\text{disk }A&5.4&16.89&91.2
+\end{array}
+\]
+For instance, for $(i,k)=(2,3)$ one copy of $D_*$ and one
+disk allow at most one membrane mode and two buckling modes
+below the thresholds, but supply three plate modes.
+Using a different pair of thresholds in each row is important.
+For example, on scaling the disk to a prescribed first membrane
+value, the first plate value grows as its square. Thus the
+quantity to make large on the two-mode domain paired with the
+disk is the ratio of the second buckling load to the square
+root of the second plate value.
+
+\paragraph{The two extra components.}
+For $i>k$ use a rectangle of sides
+$1,1/\sqrt{z}$, $z=0.12$, shrunk by a factor $1/\sqrt{2.3}$.
+Before shrinking its second membrane value is $1+4z$, and its first
+buckling value is at least $3.84$ by the rectangle test of
+Section~\ref{recttest} below (all four upper counts are zero).
+The first plate value is below $5.57$ by using
+$f_{1/2}, f_{-3/2}$ of Section~\ref{boxes} on the two axes.
+Multiplication by $2.3,2.3,2.3^2$ gives the required row $B$
+of the count table.
+
+For $k>i$ we have $LT=91.206>91.2$. Put $q=2.4048$. On the unit disk $j_{0,1}>q$ and $j_{2,1}>5$.
+Indeed $J_0(q)>0$ by the series test below and $J_0'=-J_1<0$
+up to $q$. For order two the same series test at $5$ applies
+since $5<2+\pi$ (see Section~\ref{boxes}).
+Take radius $q/(\pi\sqrt L)$. The ball formulas \eqref{abc}
+give $\la_1/\pi^2>L$ and $\sg_2/\pi^2>25L/q^2>T$.
+The trial $(1-r^2)^2(1-r^2/4)$ on the unit disk has quotient
+$10752/103$, so the scaled plate value in our units is at most
+$(10752/103)L^2/q^4<H$.
+
+\paragraph{A second two-mode domain.}
+The disk requires a high buckling threshold relative to the plate
+threshold. We add two short cuts at the midpoints of the other sides.
+In the same coordinates as for $D$, use $t=11/10$ and remove
+\[
+ \{y=1/2,\ \min(x,1-x)\le .31\}\ \cup\
+ \{x=1/2,\ \min(y,1-y)\le .04\}.
+\]
+Call the result $D_*$. It is still star-shaped about the centre.
+Our task is to show that
+\begin{equation}\label{secondtriple}
+ \la_2(D_*)\ge5.4\pi^2,\qquad
+ \sg_2(D_*)\ge16.89\pi^2,\qquad \La_2(D_*)<91.2\pi^4 .
+\end{equation}
+
+For the membrane only $(1,1)$ and $(2,1)$ have negative
+$\mu-L$, where $\mu=m^2+tn^2$. In the class of even $m$ and odd $n$,
+integrate the trace on the horizontal slit against $\sin(2\pi x)$
+on $(0,1/4)$. The constraint coefficients are
+$(-1)^{(n-1)/2}d_m$, where
+\[
+ d_m=\int_0^{1/4}\sin(m\pi x)\sin(2\pi x)\,\dd x,\qquad
+ d_2=1/8,\qquad \sum_{m\ge1} d_m^2=1/16 .
+\]
+The last sum is over all positive $m$ by Parseval, so the even
+subsum is at most $1/16$. For $n\ge3$ one has $\mu-L\ge n^2-1$ in this class, and for
+$n=1,m\ge4$ one has $\mu-L>10$. Hence the positive part of
+the constraint sum \eqref{gram} with weights $\mu-L$ is at most
+$(1/4+1/10)/16<d_2^2/(L-4-t)$. Here
+$\sum_{n\ge3,\ n\ \mathrm{odd}}1/(n^2-1)=1/4$.
+This also proves continuity of the constraint in the membrane norm.
+Weighted Cauchy--Schwarz removes the negative direction $(2,1)$.
+The equality $\mu=L$ at $(1,2)$ presents no difficulty.
+
+\paragraph{Buckling on the four-cut domain.}
+Use $w=\mu(\mu-T)$. In each parity $(a,b)$ starting at $m=a,n=b$
+use $R_a,\ldots,R_{a+6},S_b,\ldots,S_{b+6}$ in steps of two,
+followed by the constraints in the table. Here $P_x,Q_y$ are point
+values at $(x,1/2),(1/2,y)$ with coefficients
+$\sin(m\pi x)\sin(n\pi/2)$ and $\sin(m\pi/2)\sin(n\pi y)$.
+For $I$ integrate the $y$ derivative on the horizontal slit
+from $.17$ to $.31$, giving coefficients
+\[
+     (-1)^{n/2} n\,\frac{\cos(.17m\pi)-\cos(.31m\pi)}m .
+\]
+All constraints vanish by approximation from the cut domain.
+The lists $X_*,Y_*$ in thousandths are
+\[
+  (310,305,292,272,244,209,167,118,62),\qquad
+  (40,38,33,25,14).
+\]
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$(a,b)$ & Negative weights & Additional constraints & Negative pivots\\
+\midrule
+$(1,1)$ &3& $P_{X_*},Q_{Y_*}$ & $1,9,20$\\
+$(1,2)$ &2& none & $5$\\
+$(2,1)$ &2& $P_{.31}$ & $1,9$\\
+$(2,2)$ &1& $I$ & $9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Subtracting the pivot counts from the weight counts gives $0,1,0,0$.
+To construct the upper matrix, truncate at $N=2000$
+in both indices. Add $1.02/N$ to each edge derivative diagonal,
+$8/N^2$ to each point diagonal, and $3/N$ to the $I$ diagonal if present.
+Indeed outside the square $w\ge c(m^2+n^2)^2$ with $c=1-T/N^2$.
+Separate edge and additional constraints with a factor two as before.
+The edge cost is at most $1/(c(N-1))$. For points in the odd--odd class the sum of
+$1/(m^2+n^2)^2$ is at most $1/(4(N-1)^2)$, since the maximum
+index $l$ has fixed parity, with at most $l$ positions, and we
+can integrate $s^{-3}$ over $[l-2,l]$ for each term. In the
+mixed parity case sum over the two possible parities of $l$,
+with only one point instead of fourteen.
+For $I$, first take $n>N$ and use
+$\sum_{m\ \mathrm{even}}4/m^2<2$.
+For $m>N$ use
+$\sum_{n\ \mathrm{even}}(m^2+n^2)^{-1}\le\pi/(4m)$ by integration.
+The resulting bound is $2((N-1)^{-1}+2/N^2)/c<3/N$.
+
+In the finite sum round $1/w$ down in units of $10^{-32}$.
+Use a sine table at multiples of $\pi/1000$ with error below
+$2\cdot10^{-28}$, including cosines by translation. On the first quadrant use the degree 41 sine series. To form the
+argument for $h\pi/1000$, round $\pi$ down in units of $10^{-36}$
+by Machin's formula, multiply by $h/1000$ and round down again.
+Use the same units to round down successive
+term magnitudes, then round the sum down in
+units of $10^{-28}$. The ratio of successive term magnitudes is
+at most $4/6$, so the accumulated error before final rounding
+is at most $100\cdot10^{-36}+2^{43}/43!$. Round the cosine difference divided by $m$ down in
+units of $10^{-28}$ as well. For the resulting coefficient error
+$\eta=4N\cdot10^{-28}$ is an upper bound. Since $|1/w|\le100$
+in the square, the entrywise error per summand is bounded by
+$100\eta(2N+\eta)+N^2\,10^{-32}$. Multiplying by $10^6$ and by the
+maximum matrix size $22$ gives less than $10^{-11}$. Add this
+last quantity to all diagonals before the pivot test.
+
+\paragraph{Plate on the four-cut domain.}
+Use the same Hermite construction as in \eqref{coords}, with
+refinement at both tips. Write $a=.31$, $b=.46$, $c=.5$ and
+$P=\{2^{-r}:0\le r\le5\}$. List the distinct elements of each set
+in increasing order.
+\[
+ \begin{split}
+ X&=\bigcup_{p\in P}\{a(1-p),a+(c-a)p,c-(c-a)p\},\\
+ Y&=\{0,b\}\cup\bigcup_{p\in P}\{bp/2,b-bp/2,b+(c-b)p\}.
+ \end{split}
+\]
+If the two full interval matrices have orders $s_X,s_Y$, keep
+$2\le i\le s_X-2$, $0\le j\le s_Y-3$, $j\ne1-\delta$ and impose
+\[
+ (j\ge2\ \text{or}\ X_{\lfloor i/2\rfloor}>a),\qquad
+ (i<s_X-2\ \text{or}\ Y_{\lfloor j/2\rfloor}<b).
+\]
+The knots $a\in X$ and $b\in Y$ are essential. Each span along a
+cut has both endpoints on that cut, including the span starting
+at $b$ on the vertical cut. At both endpoints the value, the normal
+derivative and their tangential derivatives vanish by the restrictions
+above. Thus both cubic traces vanish identically on every such span.
+In \eqref{plateM} replace
+$2891$ by $91.2(3.14159)^4$ and use the new $t$. Both matrices
+$A$ have order 1061. The following integer recipe gives a
+one-dimensional negative restriction in each case.
+
+Set $D_0=10^{32}$, truncate $D_0 A$ toward zero entry by entry,
+and eliminate in lexicographic order. With pivot $p$ and remaining
+pivot row $v$ subtract $\lfloor v_i v_j/p\rfloor$ from each
+trailing entry. Keep the pivot rows. Set the last coordinate of
+$z$ to $D_0$ and, in reverse order, set each earlier coordinate to
+$\lfloor-v^t z_{\rm tail}/p\rfloor$. Direct substitution in the
+original rational matrix gives
+$z^tAz/D_0^2<-0.097$ and $<-0.254$, respectively. Only these
+two quadratic-form values are used. As a check, reconstructing
+the bicubic on each of the $16\cdot18$ cells and integrating
+$(u_{xx}+t u_{ss})^2$ directly gives the same energy.
+Reflection gives the two orthogonal
+directions, and we pass to smooth inner approximations as for $D$.
+
+\section{Strictly convex planar examples}\label{convex}
+We use rectangles for $j=7$ and $j\ge9$. At three other indices
+a change in the width of the rectangle near its ends separates
+modes that are too close for our rectangle tests. We first give
+the finite rectangle estimates, which also supply the starting
+counts for domains with curved sides. The last step treats all
+large indices at once.
+
+\subsection{A finite rectangle test}\label{recttest}
+Write $R_l=(0,1)\times(0,l)$ and $t=l^{-2}$. As before all
+counts include multiplicity, and thresholds use the units
+$\pi^2,\pi^2,\pi^4$. For buckling use \eqref{gram}--\eqref{cost}
+at threshold $T$, with weights $(m^2+tn^2)(m^2+tn^2-T)$.
+In parity $(a,b)$ use the first six $R$ constraints and the first
+$\lceil 3l\rceil$ $S$ constraints, starting at $a,b$, respectively.
+Truncate at $m\le U=64$, $n\le W=2\lceil32l\rceil$. Add to
+the $R$ and $S$ diagonals, respectively,
+\[
+      \frac{1}{2(W-1)t(t-T/W^2)},\qquad
+      \frac{1}{2(U-1)(1-T/U^2)} .
+\]
+Only one constraint at a time occurs outside this rectangle of
+indices. These bounds follow by summing $1/(r^2-1)$ over one
+parity as in Section~\ref{planar}. In every use of this test
+$T<\min(U^2,tW^2)$ and there are no zero weights.
+
+For the plate let $P_n$ denote the Legendre polynomial normalized
+by $P_n(1)=1$. Put
+\[
+ F_n(u)=\int_{-1}^{2u-1}(2u-1-z)P_n(z)\,\dd z,\quad 0\le u\le1 .
+\]
+For $n\ge2$ these are clamped by orthogonality to $1,z$.
+After scaling each axis to the unit interval, use the products
+\[
+ F_{a+1+2i}(x) F_{b+1+2q}(y),\qquad
+ 0\le i<6,\quad 0\le q<\lceil j/2\rceil+5,
+\]
+ordered by $q$ then $i$. Their degrees give independence.
+Form \eqref{plateM} with $2891$ replaced by $H(3.14159)^4$,
+where $H=LT$ and $L$ is the $j$th value of $m^2+tn^2$.
+A negative direction at this smaller threshold gives a strict
+upper bound. To compute the entries use
+$\int_{-1}^z P_r=(P_{r+1}(z)-P_{r-1}(z))/(2r+1)$ for $r\ge1$.
+Each factor thus couples only to itself and the two nearest
+indices on each side.
+
+\paragraph{Integer elimination for counts.}
+Here and below the small matrices can be checked by leading minors.
+For the rectangle test we give a faster one-sided variant. Scale
+a symmetric matrix of size $s$ by $10^{38}$, round entries down
+to integers and add $s$ on the diagonal. This produces an upper
+matrix by the row sum bound. For the constraint matrix first
+round the reciprocals of the weights down in units of $10^{-50}$.
+The error of each scaled sum entry is below one since
+$UW\max(U,W)^2<10^{12}$ in these tests. Round the scaled sums
+and tail bounds down separately and add a further $2s$ on the
+diagonal to cover both errors.
+
+For a pivot $p\ne0$ with remaining row $v$, add
+$\lfloor-v_i v_j/p\rfloor$ to the trailing entries. Add the
+number of nonzero coordinates of $v$ on the corresponding
+diagonals. This gives an upper bound on the exact Schur complement
+by the same row sum argument. Count one if $p<0$ and proceed.
+By congruence and induction the total is a lower bound on the
+negative index, as required for both matrices. All divisions here
+are integer operations with the indicated rounding. The test checks
+each pivot for nonvanishing.
+
+\paragraph{Parameters.}
+The following rational inputs give a buckling upper count at most
+$j-1$ and a plate lower count at least $j$, on summing the four
+parities. For example, at $j=19$ the membrane value $136/15$
+is attained at both $(3,1)$ and $(1,11)$. The two counts are
+bounded by $18$ and $19$ in the respective directions.
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{\qquad}rrr@{\qquad}rrr@{}}
+\toprule
+$j$&$t$&$T$&$j$&$t$&$T$&$j$&$t$&$T$\\
+\midrule
+7&0.184&8.59 & 19&1/15&11.3659 & 30&0.14562&23.9341\\
+9&0.14397&8.9778 & 20&0.10317&15.3652 & 31&0.04769&15.6996\\
+10&0.37781&15.609 & 21&0.3&24.7782 & 32&0.14919&24.7007\\
+11&0.11773&9.4096 & 22&0.04451&10.6466 & 33&0.16299&25.6584\\
+12&0.24836&15.7012 & 23&0.08725&15.5079 & 34&0.12513&24.144\\
+13&0.09934&9.875 & 24&0.21373&23.9729 & 35&0.27212&35.8672\\
+14&0.2102&15.7564 & 25&0.0698&15.5456 & 36&0.28658&36.5493\\
+15&0.18859&15.7865 & 26&0.07493&15.7315 & 37&0.10453&24.1741\\
+16&0.46351&24.3609 & 27&0.171&24.0098 & 38&0.15672&28.1417\\
+17&0.07533&10.8646 & 28&0.17923&24.0981 & 39&0.22547&35.7269\\
+18&0.05519&9.9534 & 29&0.10002&18.5924 & 40&0.23474&36.4326\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $41\le j\le210$ the same test works with
+$T=15.75$ and $l=(j+\delta)/6.93$. Take $\delta=1$ except at the
+indices in the following table.
+\[
+ \begin{array}{c|cccc}
+ \delta &-1/2&0&5/4&3/2\\\hline
+ j&42&44,46,54,60,62,75&51,65,78&45,67
+ \end{array}
+\]
+For instance at $j=210$ the upper count is $209$ and the lower
+count is $212$. This finite calculation is performed separately
+at each integer. No interpolation in $l$ is used.
+
+\subsection{Curved sides at indices five, six and eight}\label{curved}
+Use the physical coordinates $(r/2,s/(2\sqrt t))$ and take
+\[
+             |r|<1,\qquad |s|<h(r)=1-\eta r^{2d_0}.
+\]
+These domains are convex since $h$ is concave. The parameters and
+the bounds to be proved are
+\begin{equation}\label{ovaldata}
+\begin{array}{c|ccc|rrr}
+ j &d_0&\eta&t&\la_j/\pi^2\ge L&\sg_j/\pi^2\ge T&\La_j/\pi^4<H\\\hline
+ 5&1&.25&.2365&5.12&8.31&42.5\\
+ 6&1&.30&6.14&32.6&52.3&1702\\
+ 8&2&.50&.1216&5.67&8.60&48.74
+\end{array}
+\end{equation}
+In all three rows $H<LT$. The outlines below show each domain
+inside its enclosing rectangle, preserving its aspect ratio.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(330,100)%
+\small%
+{\color{black!32}\linethickness{0.4pt}%
+\put(31.791,18.5){\framebox(38.419,79){}}}%
+{\color{ink}\linethickness{0.85pt}%
+\put(31.791,28.375){\line(0,1){59.25}}%
+\put(70.209,28.375){\line(0,1){59.25}}%
+\qbezier(31.791,87.625)(51,107.375)(70.209,87.625)%
+\qbezier(31.791,28.375)(51,8.625)(70.209,28.375)%
+}%
+\put(51,5){\makebox(0,0){$j=5$}}%
+{\color{black!32}\linethickness{0.4pt}%
+\put(111,36.207){\framebox(108,43.585){}}}%
+{\color{ink}\linethickness{0.85pt}%
+\put(111,42.745){\line(0,1){30.51}}%
+\put(219,42.745){\line(0,1){30.51}}%
+\qbezier(111,73.255)(165,86.33)(219,73.255)%
+\qbezier(111,42.745)(165,29.67)(219,42.745)%
+}%
+\put(165,5){\makebox(0,0){$j=6$}}%
+{\color{black!32}\linethickness{0.4pt}%
+\put(265.226,18.5){\framebox(27.548,79){}}}%
+{\color{ink}\linethickness{0.85pt}%
+\put(265.226,38.25){\line(0,1){39.5}}%
+\put(292.774,38.25){\line(0,1){39.5}}%
+\qbezier(265.226,77.75)(266.603,85.504)(267.981,89.41)%
+\qbezier(267.981,89.41)(269.358,93.341)(270.736,94.94)%
+\qbezier(270.736,94.94)(272.113,96.564)(273.49,96.994)%
+\qbezier(273.49,96.994)(274.868,97.449)(276.245,97.468)%
+\qbezier(276.245,97.468)(277.623,97.512)(279,97.5)%
+\qbezier(279,97.5)(280.377,97.512)(281.755,97.468)%
+\qbezier(281.755,97.468)(283.132,97.449)(284.51,96.994)%
+\qbezier(284.51,96.994)(285.887,96.564)(287.264,94.94)%
+\qbezier(287.264,94.94)(288.642,93.341)(290.019,89.41)%
+\qbezier(290.019,89.41)(291.397,85.504)(292.774,77.75)%
+\qbezier(265.226,38.25)(266.603,30.496)(267.981,26.59)%
+\qbezier(267.981,26.59)(269.358,22.659)(270.736,21.06)%
+\qbezier(270.736,21.06)(272.113,19.436)(273.49,19.006)%
+\qbezier(273.49,19.006)(274.868,18.551)(276.245,18.532)%
+\qbezier(276.245,18.532)(277.623,18.488)(279,18.5)%
+\qbezier(279,18.5)(280.377,18.488)(281.755,18.532)%
+\qbezier(281.755,18.532)(283.132,18.551)(284.51,19.006)%
+\qbezier(284.51,19.006)(285.887,19.436)(287.264,21.06)%
+\qbezier(287.264,21.06)(288.642,22.659)(290.019,26.59)%
+\qbezier(290.019,26.59)(291.397,30.496)(292.774,38.25)%
+}%
+\put(279,5){\makebox(0,0){$j=8$}}%
+\end{picture}
+\end{center}
+
+We explain the lower bounds first.
+Consider $j=5$. The enclosing rectangle allows six membrane
+eigenvalues below $5.12$, two too many. In two different symmetry
+classes we will locate one eigenvalue above $5.12$ but still below
+the next possible rectangle mode. This reduces the upper count from six to four. This only requires finding an eigenvalue in an open
+interval, without identifying its position in the spectrum.
+
+\paragraph{An interval test.}
+Write $A,B$ for the energy and mass of either problem, without
+normalization, and let $K$ satisfy $A(Ku,v)=B(u,v)$. Its eigenvalues
+are the reciprocals of the original ones. Work throughout in a
+fixed reflection class. If $0<U<R$ and
+\begin{equation}\label{interval}
+ A[u]-\pi^2(U+R)B[u]+\pi^4 UR\,C<0,\qquad C\ge A[Ku],
+\end{equation}
+there is an eigenvalue in $(\pi^2 U,\pi^2 R)$. Indeed in an
+$A$-orthonormal eigenbasis the form with $C=A[Ku]$ has diagonal
+entries $(1-\pi^2 U/\lambda)(1-\pi^2 R/\lambda)$ for the eigenvalues
+$\lambda$ of the problem in question. This is the elementary
+spectral argument behind complementary eigenvalue bounds. For
+flux reconstructions in the Lehmann--Goerisch method see
+Vejchodsk\'y \cite{Vej}.
+
+For the membrane take $C=\|F\|_2^2$ for any field with
+$-\operatorname{div} F=u$. Integration by parts gives
+$G(Ku,v)=\ip{F}{\nabla v}$, whence $G[Ku]\le C$.
+For buckling take $C=\|u+w\|_2^2$ with $w$ harmonic. Indeed
+$E(Ku,v)=G(u,v)=\ip{u+w}{-\Delta v}$ by density in $H^2_0$.
+The freedom to add $w$ is useful since the range of $-\Delta$
+on clamped functions is orthogonal to every harmonic polynomial.
+
+Number the parities of $r,s$ in the order even--even, even--odd,
+odd--even, odd--odd by $p=0,1,2,3$. To obtain the rectangle
+upper counts at $L,T$ in the next table, sort the membrane
+values and apply Section~\ref{recttest} with
+$(a,b)=(1+\lfloor p/2\rfloor,1+(p\bmod 2))$.
+\[
+\begin{array}{c|cc|cc}
+ &\text{membrane}&\text{buckling}&
+ \multicolumn{2}{c}{\text{intervals specified by }(p,R)}\\
+ j&&&U=L&U=T\\\hline
+ 5&(2,2,1,1)&(2,2,0,0)&(1,9),(3,7)&---\\
+ 6&(3,1,2,1)&(3,1,2,0)&(0,55),(3,40)&(1,56)\\
+ 8&(3,3,2,1)&(3,3,1,1)&(1,8),(2,7)&(3,9.4)
+\end{array}
+\]
+For each listed interval the same rectangle bound in that
+parity holds at its upper endpoint $R$ by the same tests.
+Zero extension preserves the class. Consequently \eqref{interval}
+subtracts one for each indicated pair, leaving at most $j-1$
+in both counts on the curved domain.
+
+\paragraph{Polynomial spaces and signs.}
+Here are the complete details of the interval and plate tests.
+Set $(a,b)=(\lfloor p/2\rfloor,p\bmod 2)$, $v=s/h(r)$, and take
+\begin{equation}\label{curvetrial}
+   u=h^2 X(r)Y(v),\quad
+   X(r)=(1-r^2)^k r^{a+2i},\quad
+   Y(v)=(1-v^2)^k v^{b+2q},\qquad 0\le i,q<n ,
+\end{equation}
+in lexicographic order. Use $k=1$ for the membrane and $k=2$
+for both clamped problems. The factors enforce the required
+traces, including the gradient in the latter case. Since $h$ is
+bounded away from zero the functions are smooth up to the edges
+and the cutoff argument of Section~\ref{planar} applies.
+
+For each membrane column define
+\[
+  2F=\left(0,-h^3 X(r)\int_0^v Y(y)\,\dd y\big/\sqrt t\right).
+\]
+Append columns with $u=0$ and
+$2F=(z_s,-z_r/\sqrt t)$ where
+$z=h(r)r^i v^q$, $(i,q)\ne(0,0)$,
+$0\le i,q\le 2n+1$, $i\equiv1-a$, $q\equiv1-b$ modulo two,
+in lexicographic order. Here the subscripts are derivatives
+in $(r,s)$, so these fields are divergence free in the physical
+coordinates. For buckling append $m$ pure harmonic columns, using
+the real part if $b=0$ and $\sqrt t$ times the imaginary part if
+$b=1$ of
+\[
+           (r+\mathrm i s/\sqrt t)^{a+b+2l},\quad 0\le l<m .
+\]
+All coefficients in the integrated forms are rational after
+replacing $\pi$ by the appropriate endpoints of its enclosure.
+
+For clarity, to form the matrices in $(r,v)$ use the measure
+$h(r)\,\dd r\,\dd v/4$ on $(-1,1)^2$, dropping a common factor.
+The physical derivatives are $2(\partial_r-(h'/h)v\partial_v)$
+and $(2\sqrt t/h)\partial_v$. In particular, with $f=h^2 X$,
+\[
+ \tfrac14\Delta u=f''Y-
+ \big(2hh'X'+(2(h')^2+hh'')X\big)vY'
+ +X\big((h')^2v^2+t\big)Y'' .
+\]
+Use $G[u]=\ip{u}{-\Delta u}$. The one-variable average of a
+power of degree $l$ is zero for odd $l$ and $1/(l+1)$ otherwise.
+For \eqref{interval} use $3.14159$ in the negative term and
+$3.14160$ in the positive term involving $\pi$. For the plate
+use $E-H(3.14159)^4 M$.
+
+The table gives the negative pivot positions by the exact minor
+recurrence of Section~\ref{planar}. For the interval tests the
+entries are $(n,\text{pivot})$ and $(n,m,\text{pivot})$ in the
+order of the intervals above. For the plate the four lists are
+in parity order with the common $n$ shown.
+\[
+\begin{array}{c|cc|c|cccc}
+ j&\text{membrane}&\text{buckling}&n&\multicolumn{4}{c}{\text{plate}}\\\hline
+ 5&(4,28),(3,23)&---&5&1,2&1,14&11&---\\
+ 6&(5,51),(4,33)&(4,8,20)&6&1,7,25&13&1,7&---\\
+ 8&(6,67),(6,69)&(7,9,58)&7&1,2,4&1,2,38&1&41
+\end{array}
+\]
+In particular every interval test is negative on a line and
+the plate has at least $j$ negative directions. This proves
+\eqref{ovaldata}.
+
+\subsection{Long rectangles}
+For all $l>0$ we shall prove
+\begin{align}
+ \#\{\la<10.6\pi^2\}&<6.94l,\nonumber\\
+ \#\{\sg<15.7\pi^2\}&<6.94l,\label{stripcounts}\\
+ \#\{\La<166\pi^4\}&>7.02l-4.53.\nonumber
+\end{align}
+The membrane bound follows by summing
+$l\sqrt{10.6-m^2}$ over $m=1,2,3$.
+A related mixed-boundary separation is used by Buoso and Parini
+\cite[\S5]{BP} to study thin annuli. For the other two counts
+expand in sines along the long direction
+and put $x=n/l$, $y=x^2$. For a transverse displacement $v$ on
+$(0,1)$ define
+\[
+ M_0=\norm v^2,\quad G_0=\norm{v'}^2/\pi^2,\quad
+ E_0=\norm{v''}^2/\pi^4,\qquad
+ E_y=E_0+2yG_0+y^2 M_0 .
+\]
+On each sine the two mass forms are $G_0+yM_0$ and $M_0$ in
+these units. To bound the buckling count above we may drop
+clamping at the ends of the long direction. For the plate we
+use a clamped beam comparison in that direction.
+
+\paragraph{Buckling.}
+Let $w_m(y)=(m^2+y)(m^2+y-15.7)$. There are at most two
+negative odd weights, with indices $1,3$, and at most one
+negative even weight, with index $2$. The constraint in each
+parity has coefficients $m$. We show that the odd part has
+negative index at most one, dropping to zero for $x\ge3.78$,
+and that the even part has index zero for $x\ge3.15$.
+
+Here are elementary one-variable bounds for this step. Put
+\[
+ B_k(y)=\sum_{\substack{k\le m\le20\\m-k\ {\rm even}}}
+       \frac{m^2}{w_m(y)}+\frac1{40(1-15.7/441)} .
+\]
+When all the weights in this tail are positive, $B_k$ bounds
+the sum from $k$ to infinity, by telescoping from $21$ or $22$.
+For $0\le y<6.7$ the two odd weights are negative and
+\[
+ \frac1{-w_1(y)}+\frac9{-w_3(y)}>B_5(y).
+\]
+For an explicit rational check, for $s=i/20$, $0\le i\le133$,
+the minimum of
+\[
+      \frac1{-w_1(s+1/20)}+\frac9{-w_3(s)}-B_5(s)
+\]
+lies between $0.00083$ and $0.00084$ by substitution. These
+are lower bounds on the corresponding intervals since
+$1+y<15.7/2<9+y$. Thus \eqref{gram} is negative on this one
+constraint, removing one negative direction. For $y\ge6.7$
+there is already at most one negative odd weight.
+At $(m,x)=(1,3.78),(2,3.15)$ direct substitution gives
+\[
+             \frac{m^2}{-w_m(x^2)}-B_{m+2}(x^2)>0.003 .
+\]
+This difference increases while $x$ increases and $w_m$ remains
+negative. Once the weight is nonnegative no estimate is needed.
+The count is consequently bounded above by the sum of the
+numbers of positive integers below $3.78l$ and $3.15l$,
+which proves the second line of \eqref{stripcounts}.
+
+\paragraph{Plate.}
+Use the twice integrated Legendre polynomials from
+Section~\ref{recttest} and set
+\[
+ v=13F_2+6F_4+2F_6,\quad
+ u_1=41F_3-F_5+2F_7,\quad
+ v_1=-5F_2-85F_4+36F_6-8F_8 .
+\]
+The leading principal minors of $166M_0-E_{x^2}$ on each list
+strictly exceed the entries in the last two columns of the table
+\[
+\begin{array}{c|c|cc}
+ x&\text{list}&\text{order one}&\text{order two}\\\hline
+ 3.4&v&0.34&\\
+ 2.75&u_1&0.82&\\
+ 0.87&v,v_1&160&31
+\end{array}.
+\]
+These numbers follow by integrating polynomials with $3.14159$
+in place of $\pi$, which decreases the form. One may use
+$P_n(2u-1)=\sum_{i=0}^n(-1)^{n-i}\binom ni\binom{n+i}i u^i$.
+The inequalities persist for smaller $x$ by monotonicity of
+$E_{x^2}$. The middle polynomial is odd about the midpoint and
+the other two are even, so their two parity spaces are orthogonal.
+
+Use the actual longitudinal clamped beam modes to avoid the
+loss from imposing two end conditions on each polynomial.
+Their wavenumbers are at most $\pi(n+.51)/l$, $n=1,2,\dots$.
+Indeed the equation on the unit interval is $\cosh z\cos z=1$.
+For odd $n$ there is a root between $\pi(n+.5)$ and $\pi(n+.51)$,
+since $\cosh(1.51\pi)\sin(.01\pi)>1$. For even $n$ there is one
+between $n\pi$ and $\pi(n+.5)$. These intervals are disjoint.
+
+In any initial mass-orthonormal beam basis let $D$ be the diagonal
+of squared wavenumbers divided by $\pi^2$ and let $G$ be the
+first-derivative Gram matrix divided by $\pi^2$. Bessel's
+inequality for the second derivatives gives $G^2\le D^2$.
+Hence $G\le D$. Indeed a positive eigenvalue $c$ of $G-D$ with
+unit eigenvector $u$ would give
+$\|Gu\|^2=\|Du+cu\|^2>\|Du\|^2$.
+Replacing $G$ by $D$ in the tensor plate energy increases the
+form, since the other factor of the cross term is positive
+semidefinite. The resulting form splits into the transverse
+forms $E_y$ at the diagonal entries $y$ of $D$.
+Consequently the plate count is at least
+\begin{equation}\label{beamcount}
+ \lfloor3.4l-.51\rfloor+\lfloor2.75l-.51\rfloor+
+ \lfloor.87l-.51\rfloor>7.02l-4.53 .
+\end{equation}
+A negative floor may simply be discarded.
+
+Since $10.6\cdot15.7>166$, the reversal holds for every integer
+$6.94l\le j\le7.02l-3.53$, by integrality. Taking $l=j/6.94$
+works for $j\ge307$. For the remaining short range $211\le j\le306$
+we keep the fractional parts. Given a list $c$ of positive numbers,
+write $l_j(c)$ for the $j$th smallest of all $n/c_i$ with
+$1\le n\le j$, counting multiplicities. Set
+\[
+ l=\min\{l_j(3.099,2.57,1.265),\,l_j(3.78,3.15)\}.
+\]
+For each list fewer than $j$ pairs satisfy $n<c_i l$.
+The first list bounds the three membrane cutoffs from above and
+the second bounds the two buckling cutoffs. Substitution of the
+96 rational lengths in \eqref{beamcount} gives a sum of floors
+at least $j$ in each case.
+
+All the strict reversals persist under smooth strictly convex
+inner approximation, simultaneously for any given finite list
+on the same domain. This proves the negative signs in
+Theorem~\ref{cvx}. To see the other two signs, stretch the second
+coordinate on any one of the convex examples. Before stretching
+we may normalize the maximum horizontal chord length to one.
+For the examples used here the domain lies between two vertical
+lines a unit distance apart and contains a rectangle of width
+arbitrarily close to one and positive height. Thus for fixed $j$
+the normalized membrane value tends to one by inclusion.
+Slicing across the width gives $\La_j/\pi^4\ge81/16$ by the
+beam bound in Section~\ref{boxes}. Inside any such rectangle
+use $1-\cos(2\pi x)$ rescaled to its width times $j$ disjoint
+longitudinal bumps dilated with its height. First let the stretching factor tend to infinity, then let the width approach one. This gives
+$\limsup\sg_j/\pi^2\le4$. The sign is therefore positive after
+a sufficiently large finite stretch. A single sufficiently close
+smooth strictly convex inner approximation and its stretch
+retain both endpoint signs. Continuity along the affine
+deformation gives equality.
+
+\section{Complementary components in dimensions three and four}\label{boxes}
+We seek a ball $A$ and a flatter component $B$. In units of
+$\pi^2,\pi^2,\pi^4$ for $L,T,H$, respectively, our choices are
+\[
+\begin{array}{c|ccc}
+ d & L/\pi^2 & T/\pi^2 & H/\pi^4\\ \hline
+ 3 &25/16&3.83&5.97\\
+ 4 &44/25&3.72&6.54
+\end{array}
+\]
+Each row has $LT>H$. The requirements on the ball are
+$\la_1\ge L$, $\sg_2\ge T$, $\La_1\le H$. The other component
+must satisfy $\la_2\ge L$, $\sg_1\ge T$, $\La_1\le H$.
+
+\subsection{Ball data}
+Write $j_{\nu,l}$ for the $l$th positive zero of $J_\nu$.
+For a unit ball in dimension $d$ put $\nu=d/2-1$ and
+\begin{equation}\label{abc}
+ a=j_{\nu,1}^2,\qquad b=j_{\nu+1,1}^2,\qquad c=j_{\nu+2,1}^2 .
+\end{equation}
+The first two membrane values are $a,b$ and the first two buckling
+values are $b,c$ \cite[\S3]{BLPS}. Indeed the buckling solution
+of spherical degree $l$ is a linear combination of $r^l$ and
+$r^{-\nu}J_{\nu+l}(\sqrt\sg\,r)$. The clamped conditions give
+$J_{\nu+l+1}(\sqrt\sg)=0$. Adjacent orders interlace, which
+gives the stated ordering in both problems.
+
+The elementary root bounds needed below are
+\[
+ j_{1,1}>3.83,\qquad j_{3/2,1}>4.49,\qquad
+ j_{5/2,1}>5,\qquad j_{3,1}>6 .
+\]
+For each pair $(\alpha,x)$ in this display and for $(2,5)$ the rational sum
+$\sum_{l=0}^9(-x^2/4)^l/(l!(\alpha+1)\cdots(\alpha+l))$
+is positive, with the empty product equal to one. This is a lower
+bound on the normalized Bessel series by the alternating tail.
+The first root is greater than $\alpha$ by the radial energy
+with potential $\alpha^2/r^2$ on $(0,1)$ and measure $r\,\dd r$.
+Consecutive roots are more than $\pi$ apart by interval
+Poincar\'e applied to $\sqrt r J_\alpha(r)$, whose equation has
+coefficient $1-(\alpha^2-1/4)/r^2<1$. Since $x<\alpha+\pi$,
+positivity excludes a root before $x$. All decimal comparisons
+below can use $3.14159<\pi<3.14160$.
+
+In dimension three take radius $4/5$. Then $\la_1=L$ and
+$\sg_2>25(5/4)^2>T$. The radial clamped plate equation on the unit
+ball has a root $\pi<z<5\pi/4$ of $\tan z=\tanh z$, by comparison
+at the endpoints. Indeed the regular modes are linear combinations
+of $\sin(zr)/r$ and $\sinh(zr)/r$. Hence
+$\La_1/\pi^4<(5/4)^4(25/16)^2<5.97$.
+In dimension four take radius $3.83/\sqrt L$. The root bounds give
+$\la_1>L$ and $\sg_2>36L/3.83^2>T$.
+On the unit ball the trial $(1-r^2)^2(1-2r^2/5)$ gives
+$E/M=10416/23$. Thus $\La_1/\pi^4\le
+(10416/23)(44/25)^2/3.83^4<6.54$ after scaling.
+
+\subsection{The three-dimensional box}
+Take $z=9/80$ and $B=(0,1)\times(0,1/\sqrt z)^2$.
+Its second membrane value is $(1+5z)\pi^2=L$.
+For $f_h(x)=x^2(1-x)^2(1+h x(1-x))$ on the unit interval, direct
+integration gives the pairs of derivative quotients
+\[
+ \left(\frac{\norm{f'_h}^2}{\norm{f_h}^2},
+       \frac{\norm{f''_h}^2}{\norm{f_h}^2}\right)
+ =\begin{cases}
+  (s,u)=(5798/473,21528/43),& h=1/2,\\
+  (g,v)=(5538/499,298584/499),&h=-3/2 .
+ \end{cases}
+\]
+Use the first function along the short edge and the second along
+both long edges, rescaled to their lengths. Its plate quotient is
+$u+2z^2v+4zsg+2z^2g^2<5.96\pi^4$.
+
+For buckling a bound on the infinite slab would lose too much.
+We first impose clamping in the short direction and then use a
+long direction to control the few remaining negative coefficients.
+Write $m,n,p$ for the three sine indices and set
+\[
+ k=n^2+p^2,\qquad w_m(k)=(m^2+zk)(m^2+zk-3.83).
+\]
+Only $m=1$ can have negative weight. The odd derivative constraint
+$\sum_{m\ {\rm odd}} m u_{mnp}=0$ and Cauchy--Schwarz give
+\begin{align}
+ \sum_m w_m(k) u_{mnp}^2&\ge h(k)u_{1np}^2,\label{h}\\
+ h(k)&=w_1(k)+
+ \left(\sum_{\substack{3\le m\le19\\m\ {\rm odd}}}
+    \frac{m^2}{w_m(k)}+\frac{1}{40(1-3.83/441)}\right)^{-1}.
+ \nonumber
+\end{align}
+Indeed for $m\ge21$ we have $w_m\ge(1-3.83/441)m^4$,
+and the odd reciprocal squares from 21 on sum to at most $1/40$.
+Substitution for all $k$ with $w_1(k)<0$ gives the bounds
+\[
+\begin{array}{c|rrrrrrrrr}
+ k&2&5&8&10&13&17&18&20&25\\ \hline
+ h(k)>&.008&-.143&-.069&.106&.554&1.50&1.80&2.47&4.59
+\end{array}.
+\]
+For $(n,p)=(2,1),(2,2)$ use the even constraint in $n$.
+The cost $\sum_{n\ge4,\ n\ {\rm even}} n^2/h(n^2+p^2)$ is at most
+\[
+ \frac{16}{h(16+p^2)}+\frac{36}{h(36+p^2)}
+     +\frac{1}{14 z^2(1-(3.83-1-zp^2)/(64z))}<24.
+\]
+For the tail we used $h\ge w_1$ and telescoped from $8$.
+Consequently the positive terms on each line contribute at least
+$(4/24)u_{12p}^2$. Interchange $n,p$ for $(1,2)$. The three
+positive tails are disjoint and $4/24>0.143$. This proves
+$\sg_1(B)\ge T$.
+
+\subsection{The four-dimensional cylinder}
+Let $B=(0,1)\times B^3_{\sqrt{8/3}}$, where $B^n_r$ denotes the
+$n$-ball of radius $r$. Its second membrane value divided by
+$\pi^2$ is $\min\{4+3/8,1+(3/8)j_{3/2,1}^2/\pi^2\}>44/25$.
+Use $f_{1/2}$ in the first coordinate and $(1-r^2)^2$ on the unit
+three-ball, scaled to the cross-section. The latter has derivative
+quotients $11,495/2$ before scaling. The product gives
+\[
+      \La_1(B)\le u+2(3/8)s\cdot11+(3/8)^2(495/2)<6.54\pi^4 .
+\]
+
+For the lower bound use the slab $(0,1)\times\R^3$. The exact
+minimization for unbounded cylinders is studied in
+\cite[Theorems 1.1 and 1.2]{ACNT}. The following short estimate
+suffices. Extend by zero and Fourier transform in the last three
+variables. For a nonzero clamped fibre $v$ let
+$P=\norm{v'}^2/(\pi^2\norm v^2)$ and
+$Q=\norm{v''}^2/(\pi^4\norm v^2)$.
+Then $P\ge1$, $Q\ge4P$ by periodic Wirtinger on $v'$, and
+$Q\ge81/16$. For the last assertion the clamped beam equation
+is $\cosh x\cos x=1$. There is no positive root up to $3\pi/2$,
+since $\tan x>\tanh x$ on $(0,\pi/2)$ and then $\cos x\le0$.
+For squared transverse frequency $\pi^2 y$ the buckling quotient
+in units of $\pi^2$ is
+\[
+        P+y+\frac{Q-P^2}{P+y}.
+\]
+If $P\ge2$, the numerator after subtracting $4$ and clearing
+the denominator is $Q-4P+(2P-4)y+y^2\ge0$. For $1\le P\le2$
+the quotient is at least
+$2\sqrt{Q-P^2}\ge 2\sqrt{81/16-(81/64)^2}>3.72$,
+using the intersection of the two lower bounds for $Q$.
+Integration proves the required bound. Both $B$'s in this section
+can now be smoothed from inside, preserving the lower bounds and
+the strict upper bounds.
+
+\section{A pair of balls and a capacity term}\label{higher}
+For large $d$ we need two components with very close first plate
+eigenvalues. We enlarge one of two identical balls until its second
+membrane value reaches the first value of the other. Small holes
+then allow us to raise its buckling load while controlling the cost
+in plate energy. We give the estimates for $d\ge4$, using the
+cylinder above in dimension four when prescribing the topology.
+
+\subsection{A dimension-independent choice of thresholds}
+Keep $a,b,c$ from \eqref{abc}. Write $A=B^d_1$,
+$r=b/a$, $\theta=d/(d+2)$ and $\tau=\theta r^2$. We claim
+in all dimensions $d\ge2$ that
+\begin{equation}\label{ball}
+           \La_1(A)\le\theta b^2=\tau a^2<ac .
+\end{equation}
+Let $v$ be the radial Neumann mode at eigenvalue $b$, normalized
+by $v(1)=1$. The radial equation gives $\int_A v=0$ and
+$\int_A v^2=|\partial A|/2$. For the latter identity integrate
+the equation against $x\cdot\nabla v$, using $\nabla v=0$
+on the sphere and $\int_A|\nabla v|^2=b\int_A v^2$.
+The clamped displacement $v-1$ has quotient $\theta b^2$.
+
+For the strict comparison, let $a_n^*$ be the first membrane
+eigenvalue of the unit $n$-ball. Its positive radial ground state
+$f$ satisfies
+\[
+   -f'(s)/s=a_n^*s^{-n}\int_0^s f(t)t^{n-1}\,\dd t
+                      >a_n^* f(s)/n \qquad(0<s<1).
+\]
+Thus $-\Delta_{n+2}f>(1+2/n)a_n^*f$. Pairing with the positive
+ground state in dimension $n+2$ gives
+$c/b>(d+4)/(d+2)$ by taking $n=d+2$.
+On the other hand $b/a\le1+4/d$. In dimension $d$, $x_i f$ is
+orthogonal to $f$. Testing the ground state equation against
+$x_i^2 f$ and expanding the square gives
+\[
+ (b-a)\int x_i^2 f^2\le
+ \int |\nabla(x_i f)|^2-a\int x_i^2 f^2=\int f^2.
+\]
+Summing yields $(b-a)\int |x|^2 f^2\le d\int f^2$.
+Integrating $\operatorname{div}(x f^2)$ and applying
+Cauchy--Schwarz gives $d^2\int f^2\le4a\int |x|^2 f^2$.
+These bounds yield \eqref{ball}.
+
+Now assume $d\ge4$ and take $U=B^d_{\sqrt r}$. Then $\la_2(U)=\sg_1(U)=a$ and
+$\La_1(U)\le\theta a^2$. Suppose we replace the clamped energy
+on $U$ by $E+q a^2 M$ with $q>0$. The first plate value is at
+most $(\theta+q)a^2$, whereas the first buckling value is at least
+$a F(q)$, where
+\[
+      F(q)=\min_{y\ge1}(y+q/y)=
+      \begin{cases}1+q,&q\le1,\\ 2\sqrt q,&q\ge1.\end{cases}
+\]
+Indeed $y=E/(aG)\ge1$ and $EM\ge G^2$. At $q_0=\tau-\theta>0$
+we have $F(q_0)>\tau$. For $q_0\le1$ this follows from $\theta<1$.
+Otherwise $\tau>1+\theta>2-2\sqrt{1-\theta}$ and
+\[
+ \tau\le\frac{(d+4)^2}{d(d+2)}<2+2\sqrt{1-\theta}.
+\]
+The upper bound is below $2$ for $d\ge7$ and the last strict
+inequality follows by squaring for $4\le d\le6$.
+It follows that $\tau^2<4(\tau-\theta)$. Choose $0<q<q_0$ close
+enough to retain $F(q)>\tau$. We may take
+\begin{equation}\label{ht}
+ L=a,\qquad H=\tau a^2,\qquad \tau a<T<\min(c,aF(q)).
+\end{equation}
+
+\subsection{Realizing the added mass by clamped holes}
+The capacity term for biharmonic equations in perforated domains
+has been studied by Huang \cite{Huang}. We include a proof for the
+particular periodic array, to justify the lower bound with gradient
+mass and the upper bound with displacement mass at the same scale.
+
+\begin{lemma}\label{holes}
+Let $U$ be a ball, $d\ge4$, and $\gamma>0$. There are smooth
+domains $U_\eps$ obtained by deleting finitely many disjoint
+closed interior balls such that
+\begin{align*}
+ \limsup_{\eps\to0}\La_1(U_\eps)&\le\La_1(U)+\gamma,\\
+ \liminf_{\eps\to0}\sg_1(U_\eps)&\ge
+       \inf_{0\ne v\in H^2_0(U)}\frac{E[v]+\gamma M[v]}{G[v]} .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Use all closed mesh cubes of side $\eps$ contained in $U$.
+At each centre remove a ball of radius $\delta$, to be chosen.
+Write $\rho=\eps/4$, $s_d=|\mathbb S^{d-1}|$, and $s$ for distance
+from the centre. On $\delta<s\le\rho/2$ take the radial function
+\[
+ w(s)=
+ \begin{cases}
+ \displaystyle\frac{\log(s/\delta)-1/2+\delta^2/(2s^2)}{D},
+   & d=4,\quad D=\log(\rho/\delta)-1/2,\\[4pt]
+ \displaystyle 1-\frac{d-2}{2}(\delta/s)^{d-4}
+                 +\frac{d-4}{2}(\delta/s)^{d-2},&d>4 .
+ \end{cases}
+\]
+Choose $\delta$ by
+\[
+   4s_4/D=\gamma\eps^4\quad(d=4),\qquad
+   s_d(d-2)^2(d-4)\delta^{d-4}=\gamma\eps^d\quad(d>4).
+\]
+In either case $\delta=o(\eps)$. Extend by zero in the hole,
+since $w(\delta)=w'(\delta)=0$. On the outer annulus multiply
+$w-1$ by a fixed smooth cutoff in $s/\rho$ equal to one up to
+$1/2$ and zero near $1$. Set the resulting $w_\eps$ equal to
+one elsewhere. Then $w_\eps-1\in H^2_0(U)$.
+
+In the inner annulus $\Delta w$ is $2s^{-2}/D$ in dimension
+four and $(d-2)(d-4)\delta^{d-4}s^{2-d}$ in higher dimensions.
+Define $f_\eps$ by the classical $\Delta^2 w_\eps$ on the outer
+annuli and by zero elsewhere. This definition excludes the
+distribution supported on the boundaries of the holes. On each
+outer annulus its integral is $\gamma\eps^d$, by the flux of
+$-\partial_s\Delta w$ at the inner rim. Derivatives of order $l$
+of $w-1$ there are $O(\eps^{4-l})$ for $0\le l\le4$.
+Thus $f_\eps$ is uniformly bounded and Riemann sums give
+$f_\eps\rightharpoonup^*\gamma$ in $L^\infty(U)$.
+
+Rescaling the cells and using bounded convergence gives
+$w_\eps\to1$ in $L^2(U)$. Integrating twice in the punctured
+cells gives $E[w_\eps]=\int f_\eps w_\eps$.
+Both boundary terms vanish at each hole because $w_\eps$ is
+clamped there, and $\Delta w_\eps$ vanishes near the outer end.
+Consequently $w_\eps\to1$ strongly in $H^1(U)$ and weakly in
+$H^2(U)$.
+
+Let $v_\eps\in H^2_0(U_\eps)$ converge weakly after zero extension
+in $H^2_0(U)$ to $v$. For $\phi\in C_c^\infty(U)$ we have
+\begin{equation}\label{correct}
+ \int_U\Delta(w_\eps\phi)\Delta v_\eps
+ \longrightarrow\int_U\Delta\phi\,\Delta v+\gamma\int_U\phi v .
+\end{equation}
+Indeed in $\int\Delta w_\eps\,\phi\Delta v_\eps$ replace
+$\phi\Delta v_\eps$ by $\Delta(\phi v_\eps)$. The difference
+$2\nabla\phi\cdot\nabla v_\eps+v_\eps\Delta\phi$ converges
+strongly in $L^2$ by compactness in $H^1$. Its pairing with
+$\Delta w_\eps\rightharpoonup0$ therefore tends to zero. Integration by parts twice now
+gives $\int f_\eps\phi v_\eps$, as both traces of $\phi v_\eps$
+vanish at every hole. The terms involving $w_\eps\Delta\phi$
+and $2\nabla w_\eps\cdot\nabla\phi$ follow by strong $H^1$
+convergence of $w_\eps$.
+
+Taking $v_\eps=w_\eps\phi$ in \eqref{correct} gives energy
+convergence to $Q[\phi]=E[\phi]+\gamma M[\phi]$, hence the plate
+upper bound by density. For general $v_\eps$, expand
+$E[v_\eps-w_\eps\phi]\ge0$ and take the supremum of
+$2Q(v,\phi)-Q[\phi]$ over $\phi$, where $Q(v,\phi)$ denotes the
+polarization. This gives $\liminf E[v_\eps]\ge Q[v]$.
+Along any bounded subsequence of the first buckling values take
+minimizers with $G[v_\eps]=1$. Compactness preserves that
+normalization and gives the asserted lower bound.
+\end{proof}
+
+Use $\gamma=qa^2$ and fix $\eps$ sufficiently small. Equations
+\eqref{ball} and \eqref{ht} and Lemma~\ref{holes} give the desired
+bounds on $A$ and $B=U_\eps$. For the membrane we used only
+$\la_2(B)\ge\la_2(U)$.
+
+\subsection{Opening holes in dimensions at least five}
+We now replace $B$ by a smooth subdomain with ball closure while
+retaining $\La_1(B)<H$. The two lower bounds persist by inclusion.
+Fix a smooth compactly supported trial with quotient below $H$.
+Join the holes individually to the exterior by disjoint smooth
+arcs, normal at their ends, avoiding all other holes. Such arcs
+can be drawn successively by general position since $d>2$.
+
+A smooth arc has zero $H^2$ capacity here. To see the critical case,
+extend each arc a little past both ends and use tubular coordinates
+on the portion meeting the trial support. In normal dimension
+$n=d-1\ge4$, use a cutoff which vanishes for normal radius
+$s\le h^2$, is one for $s\ge h$, and interpolates by a smooth
+function of $\log(s/h^2)/|\log h|$. Derivatives of orders $l=1,2$
+are $O(s^{-l}/|\log h|)$ there, with bounded coordinate changes.
+The squared second derivative cost is bounded by a constant times
+\[
+             |\log h|^{-2}\int_{h^2}^h s^{n-5}\,\dd s=o(1).
+\]
+The lower-order errors also vanish. Thus a trial of quotient below
+$H$ can be supported on a compact set $K$ avoiding all arcs and holes.
+
+For precision, one can produce the required smooth subdomain by an
+ambient isotopy. In disjoint neighborhoods of the holes and arcs
+disjoint from $K$, shrink each closed hole by a radial flow,
+then transport the small ball along its arc to a point outside
+$\overline U$. Use a time-dependent vector field equal to the
+velocity of the centre on a neighborhood of the moving small ball,
+cut off in a slightly wider tube. Make the exit portion straight
+along the outward normal, with nonnegative outward velocity on
+$\partial U$ and support away from $\partial U$ at all earlier
+stages. Its flow $\Phi$ carries exterior points to exterior points
+and fixes $K$. Taking the balls small enough that their final
+closures miss $\overline U$, we obtain
+$K\subset\Phi^{-1}(U)\subset B$. This inverse image has smooth
+ball closure and contains the trial. No uniform capacity estimate
+in the number of holes is needed.
+
+\section{Completion of the comparison results}
+The constructions now give the counts of Section~\ref{joining}.
+In the plane take a sufficiently large inner approximation before
+replicating it. In dimension three use the box, in dimension four
+the cylinder, and in dimension at least five the domain obtained by
+opening the holes. The strict product margins survive
+Lemma~\ref{join}, simultaneously at all indices in the finite
+block. This proves \eqref{block} and the mixed comparisons
+obtained from the counts. In the plane Section~\ref{pad} uses
+$\min(i,k)-1$ copies of $D$ or $D_*$ and $|i-k|$ further
+components, also when one index is one. Hence it supplies
+$i+k-2$ low plate modes in all cases.
+
+For the positive sign at a prescribed index $j$, start with $j$
+identical balls. At index $j$ the three values are the first values
+of one ball, so \eqref{mixed} with $i=k=1$ gives the strict positive
+sign. Join the balls as above. Finally any two smooth domains with
+closures diffeomorphic to a closed ball can be joined by a continuous
+family of smooth embeddings of the ball, up to parametrization.
+Indeed for such an embedding $f$ first translate by $-f(0)$, then
+use $(f(tx)-f(0))/t$ down to $t=0$, where the limit is $Df(0)x$
+in $C^2$. The latter ellipsoid deforms to a ball by positive
+definite linear maps. Pullback to the ball makes the three forms
+continuous in operator norm on their respective Sobolev spaces,
+with uniform local coercivity for the energy forms and relative
+mass bounds by change of variables. Min--max gives continuity of
+the eigenvalues, including at crossings. The intermediate value
+theorem gives the zero sign and finishes Theorem~\ref{main}.
+
+\section{The sign on a fixed domain}\label{weyl}
+The order of the boundary terms now decides the sign. We state
+precisely the inputs to this deduction. First suppose the regular
+periodic billiard states have measure zero on the inward collision
+section, for every positive iterate. A regular flight uses the first
+subsequent contact, with transverse endpoints and no intermediate
+contact.
+
+Count $\sqrt{\la_j},\sqrt{\sg_j},\La_j^{1/4}$ below $R$.
+For the respective counts $N_D,N_B,N_P$ we use
+\begin{equation}\label{counts}
+ N_\bullet(R)=a_d V R^d-a_m S\,\beta_\bullet R^m+o(R^m),
+ \qquad
+ (\beta_D,\beta_B,\beta_P)=
+ \left(\tfrac14,\tfrac14+b_d,\tfrac14+e_d\right).
+\end{equation}
+The first is Ivrii's scalar law \cite{Ivrii}. The second is
+\cite[Theorem 1.1]{WP}, with gradient mass and parameter cutoff
+$R^2$. For the third use the Dirichlet plate coefficient
+\cite[(3.14) and Theorem 3.4, (3.19)]{BPS}. In particular it is
+the fourth root of the plate value that shares the frequency
+cutoff of the first two problems.
+
+Here is how the dynamical conditions in these inputs agree for
+smooth Euclidean domains. On the unit energy surface the
+Hamiltonians $|\xi|^2$ and $|\xi|^4$ give the same straight
+segments up to time scale. For tangential length $t<1$ the plate
+normal roots are $\pm\sqrt{1-t^2}$ and
+$\pm i\sqrt{1+t^2}$. There is only one outgoing real branch,
+with specular reflection. The evanescent solution does not
+generate a second billiard path. For the nonblocking condition
+of \cite{BPS} we must exclude a positive measure of trajectories
+ending at a tangency or in a finite-time accumulation of contacts.
+The image of the boundary unit tangent bundle times a time
+interval under straight flight has dimension at most $2d-2$,
+hence zero flow measure. Every regular departure leading to a
+tangency has a whole positive-length open flight in this image.
+The suspension formula, with flux factor $|\nu\cdot v|$,
+therefore gives zero section measure for these departures.
+Invariance of the finite section measure excludes tangencies
+at any finite step. Almost every state returns infinitely often
+to some set where the flight length is at least $1/n$, by recurrence on these
+sets. Thus finite-time accumulation is negligible. Suspending
+the section by the flight length transfers nullity of the
+periodic sets to the flow. These are the same regular
+itineraries as in \cite[\S2]{WP}. For arbitrary smooth bounded
+Euclidean domains the periodic-set assumption follows from
+\cite[Theorem A]{PW}. This last step and the buckling law are
+inputs from preprints. The deduction under the stated dynamical
+hypothesis uses only the latter of these two preprints.
+
+For a count in \eqref{counts} evaluate it at
+$R=x_j+C\beta_\bullet\pm\eta$ for fixed $\eta>0$. The difference
+from $j$ is $\pm d a_d V\eta x_j^{d-1}+o(x_j^{d-1})$.
+Squeezing and then letting $\eta\downarrow0$ gives the ordered
+frequency $x_j+C\beta_\bullet+o(1)$, even at multiple eigenvalues.
+Taking the indicated powers yields
+\[
+ \La_j-\la_j\sg_j
+ = C(4\beta_P-2\beta_D-2\beta_B)x_j^3+o(x_j^3).
+\]
+The comparison is particularly simple in integral form. Integration
+by parts followed by a beta integral gives
+\[
+ b_d=\frac m\pi\int_0^1 t^{m-1}\arccos t\,\dd t,\qquad
+ 2e_d=\frac m\pi\int_0^1 t^{m-1}\arccos(t^2)\,\dd t .
+\]
+Since $t^2<t$ in the open interval, this proves
+Theorem~\ref{eventual}.
+
+The least index of a reversal among smooth strictly convex planar
+domains now lies between $2$ and $5$. In dimensions $d\ge3$ it
+would be interesting to decide whether convex domains admit
+reversals at arbitrarily large indices.
+
+\subsection*{Finite verification}
+The accompanying program checks the planar constraints and trial
+forms, all the finite rectangle and curved-side tests, the strip
+inequalities and the arithmetic for the box, cylinder and balls.
+It checks the cut endpoints and the boundary degrees of freedom
+span by span. All certificates use integer and rational arithmetic.
+The rounded eliminations give one-sided bounds or produce vectors
+tested again in the original form. The program substitutes the
+tail estimates proved here. The arguments for arbitrary dimension,
+domain approximation, capacity and the asymptotic laws are analytic.
+Finite checks of the dimension and flux formulas and a numerical
+quadrature diagnostic for the two boundary integrals supplement
+these arguments.
+
+\subsection*{Author contributions and use of AI}
+\begingroup\raggedright\hyphenpenalty=10000
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+\par\endgroup
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{ACNT}
+P. Acampora, E. Cristoforoni, C. Nitsch and C. Trombetti,
+\emph{On the buckling eigenvalue of unbounded cylinders},
+\arx{2607.15981} (2026).
+
+\bibitem{AW}
+N. Aronszajn and A. Weinstein,
+\doi{10.1073/pnas.27.3.188}{Existence, convergence and equivalence in the unified theory of eigenvalues of plates and membranes},
+Proc. Natl. Acad. Sci. USA \textbf{27} (1941), no.~3, 188--191.
+
+\bibitem{AL}
+M. S. Ashbaugh and R. S. Laugesen,
+\href{https://www.numdam.org/item/ASNSP_1996_4_23_2_383_0/}{\emph{Fundamental tones and buckling loads of clamped plates}},
+Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{23} (1996), no.~2, 383--402.
+
+\bibitem{BF}
+D. Buoso and P. Freitas,
+\doi{10.1007/s00526-025-03069-4}{Sharp inequalities and asymptotics for polyharmonic eigenvalues},
+Calc. Var. Partial Differential Equations \textbf{64} (2025), no.~9, Paper No.~295.
+
+\bibitem{BLPS}
+D. Buoso, P. Luzzini, L. Provenzano and J. Stubbe,
+\doi{10.1063/5.0069529}{On the spectral asymptotics for the buckling problem},
+J. Math. Phys. \textbf{62} (2021), no.~12, 121501.
+Numbering as in \arx{2104.11686}.
+
+\bibitem{BP}
+D. Buoso and E. Parini,
+\doi{10.1142/S0219199720500443}{The buckling eigenvalue problem in the annulus},
+Commun. Contemp. Math. \textbf{23} (2021), no.~4, 2050044.
+
+\bibitem{BPS}
+D. Buoso, L. Provenzano and J. Stubbe,
+\href{https://arxiv.org/abs/1904.11877}{\emph{Semiclassical bounds for spectra of biharmonic operators}},
+Rend. Mat. Appl. (7) \textbf{43} (2022), no.~4, 267--314.
+
+\bibitem{DSZb}
+G. Dai, Y. Sun and Y. Zhang,
+\emph{Counterexamples to the buckling eigenvalue-ratio conjecture in every dimension},
+\arx{2611.13018} (2026).
+
+\bibitem{DSZp}
+G. Dai, Y. Sun and Y. Zhang,
+\emph{Counterexamples to the vibrating clamped plate eigenvalue ratio conjecture},
+\arx{2611.17606} (2026).
+
+\bibitem{Huang}
+C. Huang,
+\doi{10.3233/ASY-1997-153-401}{Homogenization of biharmonic equations in domains perforated with tiny holes},
+Asymptot. Anal. \textbf{15} (1997), nos.~3--4, 203--227.
+
+\bibitem{Ivrii}
+V. Ya. Ivrii,
+\doi{10.1007/BF01086550}{Second term of the spectral asymptotic expansion of the Laplace--Beltrami operator on manifolds with boundary},
+Funct. Anal. Appl. \textbf{14} (1980), no.~2, 98--106.
+
+\bibitem{LP}
+M. Levitin and I. Polterovich,
+\emph{Payne's conjecture for buckling eigenvalues of odd index},
+\arx{2609.12235} (2026).
+
+\bibitem{Payne}
+L. E. Payne,
+\doi{10.1512/iumj.1955.4.54016}{Inequalities for eigenvalues of membranes and plates},
+J. Rational Mech. Anal. \textbf{4} (1955), no.~3, 517--529.
+
+\bibitem{PW}
+Q. Peng and P. Wu,
+\doi{10.5281/zenodo.25514663}{Finite-order nondegeneracy and measure-zero periodic trajectories for smooth Euclidean billiards},
+Zenodo preprint (2026).
+
+\bibitem{Vej}
+T. Vejchodsk\'y,
+\doi{10.1016/j.cam.2018.02.034}{Flux reconstructions in the Lehmann--Goerisch method for lower bounds on eigenvalues},
+J. Comput. Appl. Math. \textbf{340} (2018), 676--690.
+
+\bibitem{WP}
+P. Wu and Q. Peng,
+\doi{10.5281/zenodo.25283919}{Sharp two-term Weyl laws for the no-slip Stokes and clamped buckling problems},
+Zenodo preprint (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
